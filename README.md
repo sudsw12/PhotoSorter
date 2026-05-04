@@ -1,50 +1,95 @@
-# Welcome to your Expo app 👋
+# 📸 PhotoSorter
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Swipe through your camera roll. Keep what matters, trash the rest.**
 
-## Get started
+PhotoSorter is a Tinder-style photo & video organizer for iOS. Swipe right to keep, swipe left to trash — then batch-delete everything you don't want in one tap.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+- **Swipe to Sort** — Swipe right to keep, left to trash. Cards stack with smooth animations powered by `react-native-deck-swiper`.
+- **Photo & Video Support** — Preview photos and auto-playing videos inline. Videos loop silently so you can decide fast.
+- **Favorites** — Tap the ❤️ button to save standout media to a dedicated **PhotoSorterFavorites** album on your device.
+- **Batch Delete** — Review your trash pile and permanently delete everything at once via the trash icon.
+- **Undo** — Changed your mind? Hit undo to reverse your last swipe.
+- **Filters** — Settings screen lets you filter by:
+  - **Media type**: Photos only, Videos only, or Both
+  - **Time frame**: Last 7 days, Last month, Last year, or All time
+- **Dark Mode** — Automatically adapts to your system appearance.
+- **Persistent State** — Your keep/trash decisions are saved locally with AsyncStorage, so you can pick up where you left off.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🛠 Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Layer | Technology |
+|-------|-----------|
+| Framework | [Expo](https://expo.dev) (SDK 54) |
+| Navigation | [Expo Router](https://docs.expo.dev/router/introduction/) (file-based) |
+| UI | React Native + [Ionicons](https://ionic.io/ionicons) |
+| Swiping | [react-native-deck-swiper](https://github.com/alexbrillant/react-native-deck-swiper) |
+| Media | [expo-media-library](https://docs.expo.dev/versions/latest/sdk/media-library/) + [expo-video](https://docs.expo.dev/versions/latest/sdk/video/) |
+| Storage | [@react-native-async-storage/async-storage](https://react-native-async-storage.github.io/async-storage/) |
+| Animations | [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 🚀 Getting Started
 
-When you're ready, run:
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18+)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/)
+- Xcode (for iOS simulator / device builds)
+
+### Install & Run
 
 ```bash
-npm run reset-project
+# Clone the repo
+git clone https://github.com/sudsw12/PhotoSorter.git
+cd PhotoSorter
+
+# Install dependencies
+npm install
+
+# Start the Expo dev server
+npx expo start
+
+# Or run directly on iOS
+npx expo run:ios
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> **Note:** PhotoSorter requires access to your photo library. Grant permissions when prompted.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📁 Project Structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+PhotoSorter/
+├── app/
+│   ├── _layout.tsx        # Root layout with navigation stack
+│   ├── index.tsx           # Main swiping screen
+│   └── settings.tsx        # Filter settings (media type, time frame)
+├── components/             # Reusable UI components
+├── constants/              # Theme constants
+├── hooks/                  # Custom hooks (color scheme, theme)
+├── assets/                 # App icons, splash screens, images
+├── ios/                    # Native iOS project (Expo prebuild)
+├── app.json                # Expo configuration
+└── package.json
+```
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 📄 License
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT
+
+---
+
+## 🔗 Links
+
+- [Issues](https://github.com/sudsw12/PhotoSorter/issues)
+- [Expo Docs](https://docs.expo.dev/)
